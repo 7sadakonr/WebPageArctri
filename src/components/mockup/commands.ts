@@ -9,7 +9,7 @@ export interface ExecResult {
 
 interface Ctx { shell: ShellId; os: OS; branch: string }
 
-const AGENTS: Record<string, string> = { claude: 'Claude Code', codex: 'Codex CLI', agy: 'agy' }
+const AGENTS: Record<string, string> = { claude: 'Claude Code', codex: 'Codex CLI' }
 const rootNames = () => [...TREE].sort((a, b) => Number(!!b.dir) - Number(!!a.dir))
 
 function notFound(cmd: string, shell: ShellId): string {

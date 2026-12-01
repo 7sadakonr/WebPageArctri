@@ -106,5 +106,5 @@ export const CHANGED = [
 
 export const KNOWN_COMMANDS = [
   'help', 'clear', 'cls', 'ls', 'dir', 'pwd', 'whoami', 'echo', 'date',
-  'node -v', 'git status', 'git branch', 'claude', 'codex', 'agy',
+  'node -v', 'git status', 'git branch', 'claude', 'codex',
 ]

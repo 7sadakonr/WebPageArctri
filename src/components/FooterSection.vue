@@ -6,7 +6,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <footer class="border-t border-line px-5 py-8 text-sm text-muted/70">
+  <footer class="border-t border-line px-5 py-8 text-sm text-muted">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
       <span>© {{ new Date().getFullYear() }} Arctri · {{ t('footer.rights') }}</span>
       <span class="flex gap-5">

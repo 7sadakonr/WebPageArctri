@@ -19,8 +19,8 @@ function hoverSwitch(id: string) {
 
 <template>
   <div
-    class="relative flex h-10 select-none items-center justify-between border-b border-line pl-3 text-xs text-muted"
-    :class="m.os === 'windows' ? 'pr-0' : 'pr-3'"
+    class="relative flex h-10 select-none items-center justify-between rounded-t-[11px] border-line pl-3 text-xs text-muted"
+    :class="[m.os === 'windows' ? 'pr-0' : 'pr-3', m.win === 'minimized' ? 'rounded-b-[11px]' : 'border-b']"
     @dblclick="onDoubleClick"
   >
     <!-- left -->
@@ -38,7 +38,7 @@ function hoverSwitch(id: string) {
       </div>
 
       <template v-else>
-        <img src="/icon.png" alt="" class="h-4 w-4" />
+        <img src="/icon-64.png" alt="" class="h-4 w-4" />
         <nav class="hidden items-center md:flex" role="menubar">
           <div v-for="menu in MENUS" :key="menu.id" class="relative" data-menu-root>
             <button
@@ -49,7 +49,7 @@ function hoverSwitch(id: string) {
               @click="m.toggleMenu(menu.id)"
               @mouseenter="hoverSwitch(menu.id)"
             >{{ menu.label }}</button>
-            <div v-if="m.openMenu === menu.id" role="menu" class="absolute left-0 top-full z-20 min-w-44 border border-line bg-surface py-1 shadow-xl shadow-black/30">
+            <div v-if="m.openMenu === menu.id" role="menu" class="absolute left-0 top-full z-20 min-w-44 rounded-lg border border-line bg-surface py-1 shadow-xl shadow-black/30">
               <button
                 v-for="item in menu.items"
                 :key="item.id"
@@ -58,10 +58,10 @@ function hoverSwitch(id: string) {
                 @click="m.runAction(item.id)"
               >{{ item.label }}</button>
             </div>
-            <div v-if="menu.id === 'help' && m.openMenu === 'about'" class="absolute left-0 top-full z-20 w-56 border border-line bg-surface p-3 shadow-xl shadow-black/30">
+            <div v-if="menu.id === 'help' && m.openMenu === 'about'" class="absolute left-0 top-full z-20 w-56 rounded-lg border border-line bg-surface p-3 shadow-xl shadow-black/30">
               <div class="font-medium text-fg">Arctri</div>
               <div class="mt-0.5">{{ release?.tag ?? 'beta' }}</div>
-              <div class="mt-2 text-muted/80">An agent-first terminal for Windows and macOS.</div>
+              <div class="mt-2 text-muted">An agent-first terminal for Windows and macOS.</div>
             </div>
           </div>
         </nav>
@@ -84,7 +84,7 @@ function hoverSwitch(id: string) {
           :aria-expanded="m.openMenu === 'branch'"
           @click="m.toggleMenu('branch')"
         ><GitBranch :size="13" /> {{ m.branch }}</button>
-        <div v-if="m.openMenu === 'branch'" role="menu" class="absolute right-0 top-full z-20 min-w-48 border border-line bg-surface py-1 shadow-xl shadow-black/30">
+        <div v-if="m.openMenu === 'branch'" role="menu" class="absolute right-0 top-full z-20 min-w-48 rounded-lg border border-line bg-surface py-1 shadow-xl shadow-black/30">
           <button
             v-for="b in BRANCHES"
             :key="b"
@@ -108,7 +108,7 @@ function hoverSwitch(id: string) {
       <div v-if="m.os === 'windows'" class="flex h-10">
         <button aria-label="Minimize window" class="flex w-11 items-center justify-center transition hover:bg-surface-2 hover:text-fg" @click="m.minimize()"><Minus :size="14" /></button>
         <button :aria-label="m.win === 'maximized' ? 'Restore window' : 'Maximize window'" class="flex w-11 items-center justify-center transition hover:bg-surface-2 hover:text-fg" @click="m.toggleMaximize()"><Square :size="11" /></button>
-        <button aria-label="Close window" class="flex w-11 items-center justify-center transition hover:bg-red-500/80 hover:text-white" @click="m.closeWindow()"><X :size="14" /></button>
+        <button aria-label="Close window" class="flex w-11 items-center justify-center rounded-tr-[11px] transition hover:bg-red-500/80 hover:text-white" :class="m.win === 'minimized' ? 'rounded-br-[11px]' : ''" @click="m.closeWindow()"><X :size="14" /></button>
       </div>
     </div>
   </div>

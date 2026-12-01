@@ -58,7 +58,7 @@ function onKey(e: KeyboardEvent) {
           <div
             v-for="b in term.blocks"
             :key="b.id"
-            class="mx-2 cursor-pointer border px-3 py-3 transition"
+            class="mx-2 cursor-pointer rounded-lg border px-3 py-3 transition"
             :class="m.selectedBlock === b.id ? 'border-accent/50 bg-surface-2' : 'border-transparent hover:bg-surface-2/50'"
             @click.stop="m.selectedBlock = b.id"
           >
@@ -80,10 +80,10 @@ function onKey(e: KeyboardEvent) {
         </div>
       </div>
 
-      <div v-if="term.agent" class="mx-2 mb-1 flex flex-wrap items-center gap-2 border border-accent/20 bg-accent/5 px-3 py-2 text-xs text-accent/80">
+      <div v-if="term.agent" class="mx-2 mb-1 flex flex-wrap items-center gap-2 rounded-lg border border-accent/20 bg-accent/5 px-3 py-2 text-xs text-accent/80">
         <span class="font-semibold">{{ term.agent }}</span><span class="text-muted/70">|</span>
         <span>@ files</span><span>/ commands</span><span>2 changed</span>
-        <button class="ml-auto border border-accent/30 px-2 py-0.5 transition hover:bg-accent/10" @click.stop="m.exitAgent(term)">Exit</button>
+        <button class="ml-auto rounded-md border border-accent/30 px-2 py-0.5 transition hover:bg-accent/10" @click.stop="m.exitAgent(term)">Exit</button>
       </div>
 
       <label class="flex items-center gap-2 border-t border-line px-5 py-4 text-fg/80">
@@ -106,7 +106,7 @@ function onKey(e: KeyboardEvent) {
     </template>
 
     <div v-else class="flex flex-1 items-center justify-center">
-      <button class="flex items-center gap-2 border border-line px-4 py-2 text-sm text-muted transition hover:bg-surface-2 hover:text-fg" @click.stop="m.newTerm()">
+      <button class="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:bg-surface-2 hover:text-fg" @click.stop="m.newTerm()">
         <Plus :size="14" /> {{ t('mock.newTerminal') }}
       </button>
     </div>

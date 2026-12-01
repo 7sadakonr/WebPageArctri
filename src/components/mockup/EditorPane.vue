@@ -31,7 +31,7 @@ function tokens(line: string): Token[] {
   for (const x of line.matchAll(TOKEN_RE)) {
     const i = x.index ?? 0
     if (i > last) out.push({ t: line.slice(last, i), c: 'text-fg/80' })
-    out.push({ t: x[0], c: x[1] ? 'text-green-300/70' : x[2] ? 'italic text-muted' : x[3] ? 'text-accent' : 'text-yellow-300/70' })
+    out.push({ t: x[0], c: x[1] ? 'text-green-300/70' : x[2] ? 'italic text-muted' : x[3] ? 'text-sky-300/80' : 'text-yellow-300/70' })
     last = i + x[0].length
   }
   if (last < line.length) out.push({ t: line.slice(last), c: 'text-fg/80' })
