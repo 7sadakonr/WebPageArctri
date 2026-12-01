@@ -1,5 +1,5 @@
 export default {
-  nav: { features: 'ฟีเจอร์', agents: 'เอเจนต์', download: 'ดาวน์โหลด', faq: 'คำถามที่พบบ่อย' },
+  nav: { features: 'ฟีเจอร์', agents: 'เอเจนต์', download: 'ดาวน์โหลด', faq: 'คำถามที่พบบ่อย', menu: 'เมนู' },
   hero: {
     badge: 'เบต้า',
     title: 'เทอร์มินัลที่สร้างมาเพื่อ AI coding agent',
@@ -22,11 +22,15 @@ export default {
   },
   agents: {
     title: 'ใช้เอเจนต์ของคุณเอง',
+    soon: 'เร็วๆ นี้',
     body: 'Arctri ไม่มีโมเดลหรือ API key ในตัว แต่ตรวจพบ Claude Code และ OpenAI Codex CLI ที่ติดตั้งและล็อกอินไว้แล้วบน Windows หรือ WSL',
   },
   privacy: {
     title: 'เก็บทุกอย่างไว้ในเครื่อง',
     body: 'โปรเจกต์และประวัติอยู่ในเครื่องของคุณ ไม่ต้องมีบัญชี',
+    machine: 'เครื่องของคุณ',
+    projects: 'โปรเจกต์',
+    history: 'ประวัติ',
   },
   download: {
     title: 'ดาวน์โหลด Arctri',
@@ -35,6 +39,7 @@ export default {
     mac: 'macOS',
     macReq: 'macOS 12 ขึ้นไป ทั้ง Apple Silicon และ Intel',
     get: 'ดาวน์โหลด',
+    recommended: 'สำหรับเครื่องของคุณ',
     noRelease: 'ตัวติดตั้งจะพร้อมให้ดาวน์โหลดเร็วๆ นี้',
     unsigned: 'ตัวติดตั้งยังไม่ได้ลงนามดิจิทัล Windows SmartScreen หรือ macOS Gatekeeper อาจเตือนตอนเปิดครั้งแรก',
   },

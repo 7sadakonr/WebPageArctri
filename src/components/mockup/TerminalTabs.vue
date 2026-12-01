@@ -36,7 +36,7 @@ const m = useMockup()
         :aria-expanded="m.openMenu === 'shells'"
         @click="m.toggleMenu('shells')"
       ><ChevronDown :size="12" /></button>
-      <div v-if="m.openMenu === 'shells'" role="menu" class="absolute left-0 top-full z-20 min-w-44 border border-line bg-surface py-1 shadow-xl shadow-black/30">
+      <div v-if="m.openMenu === 'shells'" role="menu" class="absolute left-0 top-full z-20 min-w-44 rounded-lg border border-line bg-surface py-1 shadow-xl shadow-black/30">
         <button
           v-for="s in PROFILES[m.os].shells"
           :key="s"

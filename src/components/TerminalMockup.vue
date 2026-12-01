@@ -32,19 +32,19 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
-    <div v-if="m.closed" class="flex h-56 flex-col items-center justify-center gap-4 border border-line bg-surface">
+    <div v-if="m.closed" class="flex h-56 flex-col items-center justify-center gap-4 rounded-xl border border-line bg-surface">
       <img src="/icon-64.png" alt="" class="h-10 w-10" />
-      <button class="border border-line px-4 py-2 text-sm text-fg transition hover:bg-surface-2" @click="m.reopenWindow()">
+      <button class="rounded-full border border-line px-4 py-2 text-sm text-fg transition hover:bg-surface-2" @click="m.reopenWindow()">
         {{ t('mock.reopen') }}
       </button>
     </div>
 
-    <div v-else class="border border-line bg-surface text-left shadow-2xl shadow-black/20">
+    <div v-else class="rounded-xl border border-line bg-surface text-left shadow-2xl shadow-black/60">
       <TitleBar />
       <div v-show="m.win !== 'minimized'">
         <TerminalTabs />
         <div
-          class="flex overflow-hidden transition-[height] motion-reduce:transition-none"
+          class="flex overflow-hidden rounded-b-[11px] transition-[height] motion-reduce:transition-none"
           :class="m.win === 'maximized' ? 'h-[560px]' : 'h-[400px]'"
         >
           <TerminalPane />

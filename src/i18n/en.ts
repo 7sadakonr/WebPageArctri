@@ -1,5 +1,5 @@
 export default {
-  nav: { features: 'Features', agents: 'Agents', download: 'Download', faq: 'FAQ' },
+  nav: { features: 'Features', agents: 'Agents', download: 'Download', faq: 'FAQ', menu: 'Menu' },
   hero: {
     badge: 'Beta',
     title: 'The terminal built for AI coding agents',
@@ -22,11 +22,15 @@ export default {
   },
   agents: {
     title: 'Bring your own agent',
+    soon: 'coming soon',
     body: 'Arctri has no built-in model and no API keys. It detects Claude Code and OpenAI Codex CLI on Windows or WSL — whatever you have installed and signed into.',
   },
   privacy: {
     title: 'Local-first by design',
     body: 'Your projects and history stay on your machine. No account required.',
+    machine: 'Your machine',
+    projects: 'Projects',
+    history: 'History',
   },
   download: {
     title: 'Download Arctri',
@@ -35,6 +39,7 @@ export default {
     mac: 'macOS',
     macReq: 'macOS 12+, Apple Silicon & Intel',
     get: 'Download',
+    recommended: 'For your computer',
     noRelease: 'Installers are coming soon.',
     unsigned: 'Builds are not code-signed yet, so Windows SmartScreen or macOS Gatekeeper may warn on first launch.',
   },

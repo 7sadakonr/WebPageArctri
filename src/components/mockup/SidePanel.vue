@@ -31,7 +31,7 @@ const m = useMockup()
           type="text"
           placeholder="Filter"
           aria-label="Filter files"
-          class="w-full border border-line bg-bg px-2 py-1 text-xs text-fg outline-none transition placeholder:text-muted/60 focus:border-accent/60"
+          class="w-full rounded-md border border-line bg-bg px-2 py-1 text-xs text-fg outline-none transition placeholder:text-muted/60 focus:border-accent/60"
         />
       </div>
       <div class="flex-1 space-y-0.5 overflow-auto p-2">

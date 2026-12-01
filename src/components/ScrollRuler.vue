@@ -50,6 +50,11 @@ function labelTop(id: string, index: number) {
   return `${positions.value[id] ?? 0}%`
 }
 
+// Only keyboard focus holds the ruler open. A mouse click focuses the button too and would leave it stuck.
+function onFocusIn(e: FocusEvent) {
+  focused.value = (e.target as HTMLElement).matches(':focus-visible')
+}
+
 function jump(id: string) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
@@ -73,13 +78,19 @@ onBeforeUnmount(() => {
 
 <template>
   <aside
-    class="fixed right-0 top-14 z-40 hidden h-[calc(100vh-3.5rem)] w-14 lg:block"
+    class="fixed right-0 top-20 z-40 hidden h-[calc(100vh-5rem)] w-14 lg:block"
     aria-label="Page progress"
     @mouseenter="hovered = true"
     @mouseleave="hovered = false"
-    @focusin="focused = true"
+    @focusin="onFocusIn"
     @focusout="focused = false"
   >
+    <!--
+      Hover area while the pointer is on the ruler. The labels sit left of this aside and slide away as it opens; without
+      this the pointer would be left over nothing, closing the ruler and starting the loop again.
+    -->
+    <div v-show="hovered" class="absolute inset-y-0 right-0 w-56" />
+
     <!-- panel background, only visible when open -->
     <div
       class="absolute inset-0 border-l border-line bg-bg/80 backdrop-blur-md transition-opacity duration-300"
@@ -108,7 +119,7 @@ onBeforeUnmount(() => {
         v-show="positions[id] !== undefined"
         class="absolute right-full mr-4 -translate-y-1/2 whitespace-nowrap px-1 text-xs font-semibold uppercase tracking-widest transition-[top,color,background-color] duration-500 ease-out hover:text-fg motion-reduce:transition-none"
         :class="[
-          active === id || open ? 'text-fg' : 'text-muted/70',
+          active === id || open ? 'text-fg' : 'text-muted',
           open ? 'bg-bg/70' : 'bg-transparent',
         ]"
         :style="{ top: labelTop(id, index) }"
@@ -120,7 +131,7 @@ onBeforeUnmount(() => {
       <!-- progress marker: short when collapsed, long when open -->
       <div
         class="pointer-events-none absolute right-0 h-0.5 bg-fg transition-[width,opacity] duration-300"
-        :class="open ? 'w-20 opacity-100 shadow-[0_0_8px_rgba(205,211,220,0.5)]' : 'w-5 opacity-60'"
+        :class="open ? 'w-20 opacity-100 shadow-[0_0_8px_rgba(237,237,240,0.5)]' : 'w-5 opacity-60'"
         :style="{ top: `${progress}%`, transform: 'translateY(-50%)' }"
       />
     </div>

@@ -53,7 +53,7 @@ export function createMockup(initial: OS) {
     const mk = (cmd: string, time: string): Block => ({
       id: next(), prompt, cmd, out: '', ok: true, time, label: 'Interactive program', collapsed: false,
     })
-    const blocks = [mk('claude', '53 s'), mk('agy', '12 s'), mk('codex', '5.5 s')]
+    const blocks = [mk('claude', '53 s'), mk('codex', '5.5 s')]
     selectedBlock.value = blocks[1].id
     return [{ id: next(), shell, blocks, history: [], input: '', hIdx: 0, agent: null }]
   }
