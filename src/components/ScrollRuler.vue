@@ -10,6 +10,23 @@ const progress = ref(0)
 const positions = ref<Record<string, number>>({})
 const hovered = ref(false)
 const focused = ref(false)
+// Pointer position on the tick rail in % (1 tick = 1%); null when not hovering. Drives the magnify effect.
+const rail = ref<HTMLElement | null>(null)
+const pointer = ref<number | null>(null)
+
+function onMove(e: MouseEvent) {
+  const r = rail.value?.getBoundingClientRect()
+  if (r) pointer.value = ((e.clientY - r.top) / r.height) * 100
+}
+
+// Dock-style magnification: ticks within 8% of the pointer grow up to 3x long and 3px thick, easing out with distance.
+function tickSize(i: number) {
+  const base = i % 5 === 0 ? 16 : 8
+  if (pointer.value === null) return { width: `${base}px`, height: '1px' }
+  const k = Math.max(0, 1 - Math.abs(i - pointer.value) / 8) ** 2
+  return { width: `${base * (1 + 2 * k)}px`, height: `${1 + 2 * k}px` }
+}
+
 const open = computed(() => hovered.value || focused.value)
 let raf = 0
 let ro: ResizeObserver | null = null
@@ -44,11 +61,8 @@ const active = computed(() => {
   return current
 })
 
-// Collapsed: labels stack at the bottom. Open: each label slides to its section position.
-function labelTop(id: string, index: number) {
-  if (!open.value) return `calc(100% - ${(ids.length - 1 - index) * 22}px)`
-  return `${positions.value[id] ?? 0}%`
-}
+// Collapsed: only the label of the section being scrolled pops up, at its own position. Open: all labels show.
+const labelTop = (id: string) => `${positions.value[id] ?? 0}%`
 
 // Only keyboard focus holds the ruler open. A mouse click focuses the button too and would leave it stuck.
 function onFocusIn(e: FocusEvent) {
@@ -78,10 +92,12 @@ onBeforeUnmount(() => {
 
 <template>
   <aside
-    class="fixed right-0 top-20 z-40 hidden h-[calc(100vh-5rem)] w-14 lg:block"
+    class="fixed right-0 top-20 z-40 hidden h-[calc(100vh-5rem)] transition-[width] duration-300 motion-reduce:transition-none lg:block"
+    :class="open ? 'w-24' : 'w-14'"
     aria-label="Page progress"
     @mouseenter="hovered = true"
-    @mouseleave="hovered = false"
+    @mousemove="onMove"
+    @mouseleave="hovered = false; pointer = null"
     @focusin="onFocusIn"
     @focusout="focused = false"
   >
@@ -97,7 +113,7 @@ onBeforeUnmount(() => {
       :class="open ? 'opacity-100' : 'opacity-0'"
     />
 
-    <div class="absolute inset-x-0 bottom-9 top-3">
+    <div ref="rail" class="absolute inset-x-0 bottom-9 top-3">
       <div
         v-for="i in ticks"
         :key="i"
@@ -110,19 +126,19 @@ onBeforeUnmount(() => {
           class="mr-1.5 font-mono text-[10px] leading-none text-muted transition-opacity duration-300"
           :class="open ? 'opacity-100' : 'opacity-0'"
         >{{ i }}</span>
-        <span class="h-px" :class="i % 5 === 0 ? 'w-4 bg-muted' : 'w-2 bg-line'" />
+        <span :class="i % 5 === 0 ? 'bg-muted' : 'bg-line'" :style="tickSize(i)" />
       </div>
 
       <button
-        v-for="(id, index) in ids"
+        v-for="id in ids"
         :key="id"
         v-show="positions[id] !== undefined"
-        class="absolute right-full mr-4 -translate-y-1/2 whitespace-nowrap px-1 text-xs font-semibold uppercase tracking-widest transition-[top,color,background-color] duration-500 ease-out hover:text-fg motion-reduce:transition-none"
+        class="absolute right-full mr-4 -translate-y-1/2 whitespace-nowrap px-1 text-xs font-semibold uppercase tracking-widest transition-[opacity,color,background-color] duration-300 hover:text-fg motion-reduce:transition-none"
         :class="[
           active === id || open ? 'text-fg' : 'text-muted',
-          open ? 'bg-bg/70' : 'bg-transparent',
+          open || active === id ? 'bg-bg/70 opacity-100' : 'pointer-events-none opacity-0',
         ]"
-        :style="{ top: labelTop(id, index) }"
+        :style="{ top: labelTop(id) }"
         @click="jump(id)"
       >
         {{ t(`nav.${id}`) }}
@@ -130,8 +146,8 @@ onBeforeUnmount(() => {
 
       <!-- progress marker: short when collapsed, long when open -->
       <div
-        class="pointer-events-none absolute right-0 h-0.5 bg-fg transition-[width,opacity] duration-300"
-        :class="open ? 'w-20 opacity-100 shadow-[0_0_8px_rgba(237,237,240,0.5)]' : 'w-5 opacity-60'"
+        class="pointer-events-none absolute right-0 h-0.5 bg-accent transition-[width,opacity] duration-300"
+        :class="open ? 'w-20 opacity-100 shadow-[0_0_8px_var(--color-accent)]' : 'w-5 opacity-60'"
         :style="{ top: `${progress}%`, transform: 'translateY(-50%)' }"
       />
     </div>

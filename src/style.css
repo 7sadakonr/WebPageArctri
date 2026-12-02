@@ -13,7 +13,8 @@
   --color-accent-fg: #0a0a0b;
 }
 
-html { scroll-behavior: smooth; color-scheme: dark; }
+html { scroll-behavior: smooth; color-scheme: dark; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* Thai vowels and tone marks need more room than the tight Latin headline settings give them. */
