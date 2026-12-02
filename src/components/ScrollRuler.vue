@@ -7,6 +7,7 @@ const ids = ['features', 'agents', 'download', 'faq'] as const
 const ticks = Array.from({ length: 101 }, (_, i) => i)
 
 const progress = ref(0)
+const lead = ref(1) // % of the page; a section counts as current once it is 40% of the viewport from the top
 const positions = ref<Record<string, number>>({})
 const hovered = ref(false)
 const focused = ref(false)
@@ -35,6 +36,7 @@ const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - wind
 
 function updateProgress() {
   raf = 0
+  lead.value = (window.innerHeight * 0.4) / maxScroll() * 100
   progress.value = Math.min(100, Math.max(0, (window.scrollY / maxScroll()) * 100))
 }
 
@@ -46,7 +48,8 @@ function measure() {
   const next: Record<string, number> = {}
   for (const id of ids) {
     const el = document.getElementById(id)
-    if (el) next[id] = Math.min(100, (el.getBoundingClientRect().top + window.scrollY) / maxScroll() * 100)
+    // Subtract scroll-mt: a click on the label lands the section there, so the ruler must agree.
+    if (el) next[id] = Math.min(100, Math.max(0, (el.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(el).scrollMarginTop)) / maxScroll() * 100))
   }
   positions.value = next
   updateProgress()
@@ -56,7 +59,7 @@ const active = computed(() => {
   let current: string | null = null
   for (const id of ids) {
     const p = positions.value[id]
-    if (p !== undefined && p <= progress.value + 1) current = id
+    if (p !== undefined && p <= progress.value + lead.value) current = id
   }
   return current
 })
