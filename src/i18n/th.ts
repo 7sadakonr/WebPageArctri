@@ -176,7 +176,7 @@ export default {
     dashboard: {
       visits: 'ยอดเข้าชม', githubDownloads: 'ดาวน์โหลดจาก GitHub', range: 'ช่วงเวลา', days: '{n} วัน',
       visitsOverTime: 'ยอดเข้าชมตามเวลา', byOs: 'ระบบปฏิบัติการ', byCountry: 'ประเทศ', byReferrer: 'แหล่งที่มา',
-      downloads: 'ดาวน์โหลดแยกตามเวอร์ชัน', version: 'เวอร์ชัน', platform: 'แพลตฟอร์ม', count: 'ดาวน์โหลด',
+      downloads: 'ดาวน์โหลดแยกตามเวอร์ชัน', version: 'เวอร์ชัน', platform: 'แพลตฟอร์ม', count: 'ดาวน์โหลด', total: 'รวม',
       noData: 'ยังไม่มีข้อมูล', unavailable: 'โหลดข้อมูลนี้ไม่ได้', direct: '(เข้าตรง)',
       vsPrevious: 'เทียบ {n} วันก่อนหน้า',
       sync: {

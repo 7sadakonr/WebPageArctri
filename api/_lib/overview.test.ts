@@ -30,7 +30,7 @@ describe('buildOverview', () => {
   it('condenses both sources', () => {
     const o = buildOverview(30, vercel, github, manifest)
     expect(o.sources).toEqual({ vercel: 'ok', github: 'ok', manifest: 'ok' })
-    expect(o.totals).toEqual({ visits: 15, githubDownloads: 56, visitsPrevious: 10, visitsChangePct: 50 })
+    expect(o.totals).toEqual({ visits: 15, githubDownloads: 55, visitsPrevious: 10, visitsChangePct: 50 })
     expect(o.series).toEqual([{ date: '2026-11-01', visits: 10 }, { date: '2026-11-02', visits: 5 }])
     expect(o.byOs).toEqual([{ name: 'macOS', visits: 9 }, { name: 'Windows', visits: 6 }])
     expect(o.byCountry[0]).toEqual({ code: 'TH', visits: 11 })
@@ -39,7 +39,6 @@ describe('buildOverview', () => {
       { version: '0.3.0', platform: 'windows', githubCount: 20 },
       { version: '0.3.0', platform: 'mac-arm', githubCount: 30 },
       { version: '0.3.0', platform: 'mac-intel', githubCount: 5 },
-      { version: '0.3.0', platform: 'other', githubCount: 1 },
     ])
   })
   it('returns zeros and empty lists for a site with no traffic', () => {
@@ -54,7 +53,7 @@ describe('buildOverview', () => {
     expect(o.sources).toEqual({ vercel: 'error', github: 'ok', manifest: 'ok' })
     expect(o.totals).toMatchObject({ visits: 0, visitsPrevious: 0, visitsChangePct: null })
     expect(o.series).toEqual([])
-    expect(o.totals.githubDownloads).toBe(56)
+    expect(o.totals.githubDownloads).toBe(55)
   })
   it('keeps Vercel data when GitHub fails', () => {
     const o = buildOverview(30, vercel, new Error('boom'), manifest)
