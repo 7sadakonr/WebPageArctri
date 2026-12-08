@@ -21,7 +21,10 @@ export function buildOverview(range: Range, vercel: VercelRaw | Error, github: G
   const series = (v?.series ?? []).map((r) => ({ date: String(r.timestamp ?? '').slice(0, 10), visits: count(r) }))
   const visitsPrevious = (v?.previousSeries ?? []).reduce((sum, r) => sum + count(r), 0)
   const visits = series.reduce((sum, p) => sum + p.visits, 0)
-  const downloads = (g?.assets ?? []).map((a) => ({ version: a.version, platform: platformOf(a.name), githubCount: a.downloadCount }))
+  // Only real installers count; blockmaps, zips and latest*.yml are fetched by the auto-updater.
+  const downloads = (g?.assets ?? [])
+    .map((a) => ({ version: a.version, platform: platformOf(a.name), githubCount: a.downloadCount }))
+    .filter((d) => d.platform !== 'other')
   return {
     range,
     sources: { vercel: v ? 'ok' : 'error', github: g ? 'ok' : 'error', manifest: m ? 'ok' : 'error' },

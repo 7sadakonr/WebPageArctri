@@ -176,7 +176,7 @@ export default {
     dashboard: {
       visits: 'Visits', githubDownloads: 'GitHub downloads', range: 'Date range', days: '{n} days',
       visitsOverTime: 'Visits over time', byOs: 'Operating system', byCountry: 'Country', byReferrer: 'Referrer',
-      downloads: 'Downloads by release', version: 'Version', platform: 'Platform', count: 'Downloads',
+      downloads: 'Downloads by release', version: 'Version', platform: 'Platform', count: 'Downloads', total: 'Total',
       noData: 'No data yet.', unavailable: 'Could not load this data.', direct: '(direct)',
       vsPrevious: 'vs previous {n} days',
       sync: {
