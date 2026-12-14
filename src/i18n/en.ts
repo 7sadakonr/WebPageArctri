@@ -41,6 +41,13 @@ export default {
     get: 'Download',
     recommended: 'For your computer',
     noRelease: 'Installers are coming soon.',
+    macHelpTitle: "macOS says it can't be opened?",
+    macHelpSteps: [
+      'Open the .dmg and double-click Install Arctri. If macOS blocks it, click Done (not Move to Bin).',
+      'Open System Settings → Privacy & Security, scroll down, click "Open Anyway" next to Install Arctri, then confirm.',
+      'Or run this once in Terminal, then open it again:',
+    ],
+    macHelpCmd: 'xattr -cr "/Volumes/Install Arctri/Install Arctri.app"',
     unsigned: 'Builds are not code-signed yet, so Windows SmartScreen or macOS Gatekeeper may warn on first launch.',
   },
   faq: {
@@ -48,7 +55,7 @@ export default {
     items: [
       { q: 'Is Arctri free?', a: 'Yes. Arctri is open source under the MIT license.' },
       { q: 'Does it include an AI model?', a: 'No. It runs external CLIs such as Claude Code and Codex CLI that you install and sign into yourself.' },
-      { q: 'Why does Windows or macOS show a warning?', a: 'Builds are not code-signed or notarized yet. Choose "More info → Run anyway" on Windows, or open via right-click on macOS.' },
+      { q: 'Why does Windows or macOS show a warning?', a: 'Builds are not code-signed or notarized yet. Choose "More info → Run anyway" on Windows, or on macOS open System Settings → Privacy & Security and click "Open Anyway" (right-click → Open no longer works on macOS 15 and later).' },
       { q: 'Is Linux supported?', a: 'Not in this release.' },
     ],
   },

@@ -41,6 +41,13 @@ export default {
     get: 'ดาวน์โหลด',
     recommended: 'สำหรับเครื่องของคุณ',
     noRelease: 'ตัวติดตั้งจะพร้อมให้ดาวน์โหลดเร็วๆ นี้',
+    macHelpTitle: 'macOS ขึ้นว่าเปิดไม่ได้?',
+    macHelpSteps: [
+      'เปิดไฟล์ .dmg แล้วดับเบิลคลิก Install Arctri ถ้า macOS บล็อก ให้กด Done (อย่ากด Move to Bin)',
+      'ไปที่ System Settings → Privacy & Security เลื่อนลงมาแล้วกด "Open Anyway" ข้าง Install Arctri จากนั้นยืนยัน',
+      'หรือรันคำสั่งนี้ใน Terminal หนึ่งครั้ง แล้วเปิดใหม่:',
+    ],
+    macHelpCmd: 'xattr -cr "/Volumes/Install Arctri/Install Arctri.app"',
     unsigned: 'ตัวติดตั้งยังไม่ได้ลงนามดิจิทัล Windows SmartScreen หรือ macOS Gatekeeper อาจเตือนตอนเปิดครั้งแรก',
   },
   faq: {
@@ -48,7 +55,7 @@ export default {
     items: [
       { q: 'Arctri ใช้ฟรีไหม', a: 'ฟรี เป็นโอเพนซอร์สภายใต้สัญญาอนุญาต MIT' },
       { q: 'มีโมเดล AI มาให้ในตัวไหม', a: 'ไม่มี Arctri เรียกใช้ CLI ภายนอกอย่าง Claude Code และ Codex CLI ที่คุณติดตั้งและล็อกอินเอง' },
-      { q: 'ทำไม Windows หรือ macOS ขึ้นคำเตือน', a: 'เพราะตัวติดตั้งยังไม่ได้ลงนามหรือ notarize บน Windows เลือก "More info → Run anyway" ส่วน macOS ให้คลิกขวาแล้วเลือกเปิด' },
+      { q: 'ทำไม Windows หรือ macOS ขึ้นคำเตือน', a: 'เพราะตัวติดตั้งยังไม่ได้ลงนามหรือ notarize บน Windows เลือก "More info → Run anyway" ส่วน macOS ให้ไปที่ System Settings → Privacy & Security แล้วกด "Open Anyway" (macOS 15 ขึ้นไปคลิกขวา → Open ใช้ไม่ได้แล้ว)' },
       { q: 'รองรับ Linux ไหม', a: 'เวอร์ชันนี้ยังไม่รองรับ' },
     ],
   },

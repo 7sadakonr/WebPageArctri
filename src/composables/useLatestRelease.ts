@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { MANIFEST_URL } from '../config'
+import { githubAssetUrl } from './assetUrl'
 
 export interface Asset { url: string; size?: number }
 export interface Release { tag: string; windows?: Asset; macArm?: Asset; macIntel?: Asset }
@@ -14,7 +15,8 @@ export function useLatestRelease() {
     fetch(MANIFEST_URL, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((j) => {
-        release.value = { tag: j.version, windows: j.windows, macArm: j.macArm, macIntel: j.macIntel }
+        const asset = (a?: Asset): Asset | undefined => (a?.url ? { ...a, url: githubAssetUrl(j.version, a.url) } : a)
+        release.value = { tag: j.version, windows: asset(j.windows), macArm: asset(j.macArm), macIntel: asset(j.macIntel) }
       })
       .catch(() => {})
       .finally(() => (loading.value = false))
