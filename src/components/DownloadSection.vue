@@ -6,7 +6,7 @@ import { useLatestRelease } from '../composables/useLatestRelease'
 import { detectOS } from '../composables/useOS'
 import { formatSize } from '../composables/formatSize'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 const { release, loading } = useLatestRelease()
 const os = detectOS()
 
@@ -46,6 +46,13 @@ const cards = computed(() => {
             <div v-else class="rounded-full border border-line px-5 py-2.5 text-sm text-muted">{{ l.label }}</div>
           </template>
         </div>
+        <details v-if="c.os === 'mac'" class="mt-4 text-sm text-muted">
+          <summary class="cursor-pointer select-none text-fg/80 hover:text-fg">{{ t('download.macHelpTitle') }}</summary>
+          <ol class="mt-2 list-decimal space-y-1.5 pl-5">
+            <li v-for="(step, n) in tm('download.macHelpSteps')" :key="n">{{ rt(step) }}</li>
+          </ol>
+          <code class="mt-2 block select-all overflow-x-auto whitespace-nowrap rounded-lg bg-surface-2 px-3 py-2 text-xs text-fg">{{ t('download.macHelpCmd') }}</code>
+        </details>
       </div>
     </div>
     <p v-if="!loading && !release?.windows && !release?.macArm" class="mt-6 text-sm text-muted">{{ t('download.noRelease') }}</p>
