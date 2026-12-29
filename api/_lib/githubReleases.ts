@@ -14,7 +14,6 @@ export async function fetchGithubDownloads(
   const releases = (await res.json()) as GhRelease[]
   const published = releases.filter((r) => !r.draft)
   return {
-    latestTag: published[0]?.tag_name.replace(/^v/, '') ?? null,
     assets: published
       .flatMap((r) => r.assets.map((a) => ({ version: r.tag_name.replace(/^v/, ''), name: a.name, downloadCount: a.download_count }))),
   }

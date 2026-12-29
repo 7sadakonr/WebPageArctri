@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "publish-release": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/publish-release.mjs",
     "test": "vitest run",
     "typecheck:api": "tsc -p tsconfig.api.json"
   },
@@ -20,7 +19,6 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^22.20.5",
-    "@vercel/blob": "^2.8.1",
     "@vitejs/plugin-vue": "^6.0.10",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",

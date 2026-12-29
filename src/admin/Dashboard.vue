@@ -5,7 +5,6 @@ import type { Overview, Range } from '../../api/_lib/types'
 import BreakdownTable from './components/BreakdownTable.vue'
 import DownloadsTable from './components/DownloadsTable.vue'
 import StatCard from './components/StatCard.vue'
-import SyncCard from './components/SyncCard.vue'
 import TimeSeries from './components/TimeSeries.vue'
 import { regionName } from './regionName'
 
@@ -16,7 +15,6 @@ const { t, locale } = useI18n()
 const ranges: Range[] = [7, 30]
 const vFail = computed(() => props.data.sources.vercel === 'error')
 const gFail = computed(() => props.data.sources.github === 'error')
-const syncFail = computed(() => props.data.sources.github === 'error' || props.data.sources.manifest === 'error')
 const countries = computed(() => props.data.byCountry.map((r) => ({ name: regionName(r.code, locale.value), visits: r.visits })))
 const referrers = computed(() => props.data.byReferrer.map((r) => ({ name: r.host || t('admin.dashboard.direct'), visits: r.visits })))
 </script>
@@ -42,9 +40,6 @@ const referrers = computed(() => props.data.byReferrer.map((r) => ({ name: r.hos
       <BreakdownTable :title="t('admin.dashboard.byCountry')" :rows="countries" :failed="vFail" />
       <BreakdownTable :title="t('admin.dashboard.byReferrer')" :rows="referrers" :failed="vFail" />
     </div>
-    <div class="grid items-start gap-4 md:grid-cols-2">
-      <DownloadsTable :rows="data.downloads" :failed="gFail" />
-      <SyncCard :sync="data.sync" :failed="syncFail" />
-    </div>
+    <DownloadsTable :rows="data.downloads" :failed="gFail" />
   </section>
 </template>
